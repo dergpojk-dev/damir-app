@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متتبع مواضيع السادس العلمي</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#090e1a">
+    <style>
+        :root {
+            --bg-app: #090e1a;
+            --bg-panel: #11192d;
+            --bg-tile: #18233e;
+            --bg-tile-hover: #213054;
+            --line: #263556;
+            --ink-main: #f8fafc;
+            --ink-dim: #94a3b8;
+
+            /* الثيم الافتراضي */
+            --theme-primary: #c084fc;
+            --theme-secondary: #22d3ee;
+            --theme-glow: rgba(192, 132, 252, 0.22);
+
+            --emerald: #22c55e;
+            --emerald-tint: rgba(34, 197, 94, 0.14);
+            --amber: #f59e0b;
+            --amber-tint: rgba(245, 158, 11, 0.15);
+        }
+
+        body[data-theme="cyber-violet"] { --theme-primary: #c084fc; --theme-secondary: #22d3ee; --theme-glow: rgba(192, 132, 252, 0.24); }
+        body[data-theme="sunset-coral"] { --theme-primary: #fb7185; --theme-secondary: #facc15; --theme-glow: rgba(251, 113, 133, 0.24); }
+        body[data-theme="mint-emerald"] { --theme-primary: #2dd4bf; --theme-secondary: #a3e635; --theme-glow: rgba(45, 212, 191, 0.24); }
+        body[data-theme="royal-berry"] { --theme-primary: #e879f9; --theme-secondary: #fb923c; --theme-glow: rgba(232, 121, 249, 0.24); }
+        body[data-theme="bronze-copper"] { --theme-primary: #d97706; --theme-secondary: #38bdf8; --theme-glow: rgba(217, 119, 6, 0.24); }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 18px 14px 48px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-app);
+            color: var(--ink-main);
+            transition: background-color 0.25s ease;
+        }
+        .container { max-width: 1080px; margin: 0 auto; }
+
+        .top-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .top-bar h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--theme-primary);
+        }
+        .top-bar p {
+            margin: 4px 0 0;
+            font-size: 13px;
+            color: var(--ink-dim);
+        }
+        .io-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn-action {
+            background: var(--bg-tile);
+            color: var(--ink-main);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .btn-action:hover {
+            border-color: var(--theme-primary);
+            background: var(--bg-tile-hover);
+        }
+
+        .palette-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--bg-app);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 9px 12px;
+            margin-bottom: 14px;
+        }
+        .palette-label { font-size: 12.5px; font-weight: 700; color: var(--ink-dim); }
+        .swatches { display: flex; flex-wrap: wrap; gap: 7px; }
+        .swatch-btn {
+            background: var(--bg-tile);
+            color: var(--ink-main);
+            border: 1.5px solid var(--line);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.12s ease, border-color 0.15s ease;
+        }
+        .swatch-btn:hover { transform: translateY(-1px); }
+        .swatch-btn.active {
+            border-color: var(--theme-primary);
+            box-shadow: 0 0 0 2px var(--theme-glow);
+            background: var(--bg-tile-hover);
+        }
+        .swatch-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+        .quote-box {
+            background: linear-gradient(120deg, rgba(24, 35, 62, 0.92), rgba(17, 25, 45, 0.96));
+            border: 1px solid var(--theme-primary);
+            box-shadow: 0 0 18px var(--theme-glow);
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .quote-content { display: flex; align-items: center; gap: 10px; flex: 1; }
+        .quote-ornament { font-size: 18px; color: var(--theme-secondary); flex-shrink: 0; }
+        .quote-text { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--ink-main); line-height: 1.5; }
+        .quote-next-btn {
+            background: var(--bg-tile);
+            color: var(--theme-secondary);
+            border: 1px solid var(--theme-secondary);
+            border-radius: 9px;
+            padding: 6px 11px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s ease;
+        }
+        .quote-next-btn:hover { background: var(--bg-tile-hover); }
+
+        .summary-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+        }
+        .summary-cell {
+            background: var(--bg-app);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 10px 14px;
+        }
+        .summary-cell .lbl { font-size: 12px; color: var(--ink-dim); }
+        .summary-cell .num { font-size: 20px; font-weight: 800; margin-top: 3px; }
+        .c-green { color: var(--emerald); }
+        .c-amber { color: var(--amber); }
+        .c-theme { color: var(--theme-primary); }
+
+        /* تبويبات المواد مع صورة خلفية واضحة تصف المادة */
+        .subject-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .subject-pill {
+            position: relative;
+            min-height: 102px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1.5px solid var(--line);
+            border-radius: 16px;
+            padding: 11px 12px;
+            color: var(--ink-main);
+            text-align: right;
+            cursor: pointer;
+            overflow: hidden;
+            background-color: #0d1526;
+            transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            z-index: 1;
+        }
+
+        /* طبقة تدرج ناعمة تبرز الصورة وتحفظ وضوح النص */
+        .subject-pill::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(9, 14, 26, 0.22) 0%,
+                rgba(9, 14, 26, 0.52) 55%,
+                rgba(9, 14, 26, 0.88) 100%
+            );
+            z-index: 1;
+            transition: background 0.2s ease;
+        }
+
+        .pill-bg-art {
+            position: absolute;
+            left: 8px;
+            top: 6px;
+            width: 72px;
+            height: 72px;
+            z-index: 0;
+            opacity: 0.92;
+            transition: transform 0.22s ease, opacity 0.2s ease;
+            pointer-events: none;
+        }
+        .pill-bg-art svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+        }
+
+        .subject-pill:hover {
+            transform: translateY(-2px);
+            border-color: var(--theme-primary);
+        }
+        .subject-pill:hover .pill-bg-art {
+            transform: scale(1.08) rotate(-2deg);
+            opacity: 1;
+        }
+
+        .subject-pill.is-selected {
+            border-color: var(--theme-primary);
+            box-shadow: 0 0 0 2px var(--theme-glow), 0 10px 24px rgba(0, 0, 0, 0.45);
+        }
+        .subject-pill.is-selected::before {
+            background: linear-gradient(
+                135deg,
+                rgba(20, 35, 66, 0.18) 0%,
+                rgba(17, 25, 45, 0.48) 55%,
+                rgba(9, 14, 26, 0.86) 100%
+            );
+        }
+        .subject-pill.is-selected .pill-bg-art {
+            transform: scale(1.06);
+            opacity: 1;
+        }
+
+        .pill-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 6px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 2;
+        }
+        .pill-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: #ffffff;
+            background: rgba(9, 14, 26, 0.72);
+            padding: 3px 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+        }
+        .pill-pct {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--theme-secondary);
+            background: rgba(9, 14, 26, 0.78);
+            padding: 3px 7px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .decorated-meter {
+            position: relative;
+            height: 8px;
+            background: rgba(9, 14, 26, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            padding: 0 1px;
+            z-index: 2;
+        }
+        .decorated-fill-wrap {
+            position: relative;
+            height: 4px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--theme-primary), var(--theme-secondary));
+            transition: width 0.25s ease;
+            min-width: 0%;
+        }
+
+        .workspace {
+            background: var(--bg-panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 18px;
+        }
+        .ws-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--line);
+        }
+        .ws-title-row { display: flex; align-items: center; gap: 10px; }
+        .ws-title-row h2 { margin: 0; font-size: 20px; font-weight: 800; color: var(--theme-primary); }
+        .ws-sub { margin-top: 4px; font-size: 13px; color: var(--ink-dim); }
+        .ws-meter-box { min-width: 250px; flex: 1; max-width: 380px; }
+        .ws-meter-labels { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 7px; }
+        .ws-decorated-track {
+            position: relative;
+            height: 11px;
+            background: var(--bg-app);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            padding: 0 2px;
+        }
+        .ws-fill-bar {
+            position: relative;
+            height: 6px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--theme-primary), var(--theme-secondary));
+            transition: width 0.25s ease;
+        }
+
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chip {
+            background: var(--bg-tile);
+            color: var(--ink-dim);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .chip.active-all { color: var(--theme-primary); border-color: var(--theme-primary); background: var(--theme-glow); }
+        .chip.active-review { color: var(--amber); border-color: var(--amber); background: var(--amber-tint); }
+        .chip.active-done { color: var(--emerald); border-color: var(--emerald); background: var(--emerald-tint); }
+        .search-box {
+            background: var(--bg-app);
+            color: var(--ink-main);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-size: 13px;
+            min-width: 210px;
+        }
+        .search-box:focus { outline: none; border-color: var(--theme-primary); }
+
+        .guide-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 12px;
+            color: var(--ink-dim);
+            background: var(--bg-app);
+            border: 1px dashed var(--line);
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 14px;
+        }
+        .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-left: 5px; }
+
+        .chapter-box {
+            background: var(--bg-app);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+        .chapter-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .chapter-name { font-size: 15px; font-weight: 800; color: var(--theme-primary); }
+        .chapter-right { display: flex; align-items: center; gap: 8px; }
+        .chapter-count {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink-dim);
+            background: var(--bg-tile);
+            border: 1px solid var(--line);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .add-btn {
+            background: transparent;
+            color: var(--theme-secondary);
+            border: 1px dashed var(--theme-secondary);
+            border-radius: 8px;
+            padding: 3px 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .add-btn:hover { background: var(--theme-glow); }
+
+        .topics-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+            gap: 8px;
+        }
+        .topic-tile {
+            background: var(--bg-tile);
+            border: 1.5px solid var(--line);
+            border-radius: 11px;
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.14s ease, border-color 0.14s ease;
+        }
+        .topic-tile:hover { background: var(--bg-tile-hover); }
+        .topic-title { font-size: 13px; font-weight: 600; line-height: 1.45; }
+        .state-tag {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+            background: #334155;
+            color: #e2e8f0;
+        }
+        .topic-tile.st-1 { background: var(--amber-tint); border-color: rgba(245, 158, 11, 0.55); }
+        .topic-tile.st-1 .state-tag { background: var(--amber); color: #090e1a; }
+        .topic-tile.st-2 { background: var(--emerald-tint); border-color: rgba(34, 197, 94, 0.5); }
+        .topic-tile.st-2 .state-tag { background: var(--emerald); color: #052e16; }
+
+        .notice { text-align: center; padding: 24px 10px; color: var(--ink-dim); font-size: 14px; }
+        .banner {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: #fff;
+            border: 1px solid var(--theme-primary);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 12.5px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            z-index: 50;
+        }
+        .banner.visible { opacity: 1; }
+    </style>
+</head>
+<body data-theme="cyber-violet">
+<div class="container">
+    <section class="top-card">
+        <div class="top-bar">
+            <div>
+                <h1>متتبع مواضيع السادس العلمي</h1>
+                <p>تتبع مواضيعك بوضوح — تتغير المقولة التحفيزية تلقائياً كل 3 دقائق</p>
+            </div>
+            <div class="io-btns">
+                <button type="button" class="btn-action" id="exportBtn">حفظ نسخة احتياطية</button>
+                <button type="button" class="btn-action" id="importBtn">استعادة نسخة</button>
+                <input type="file" id="importInput" accept=".json" hidden>
+            </div>
+        </div>
+
+        <div class="palette-bar">
+            <span class="palette-label">ألوان الواجهة:</span>
+            <div class="swatches" id="themeSwatches">
+                <button type="button" class="swatch-btn active" data-theme="cyber-violet">
+                    <span class="swatch-dot" style="background:linear-gradient(135deg,#c084fc,#22d3ee)"></span>
+                    نيون أرجواني
+                </button>
+                <button type="button" class="swatch-btn" data-theme="sunset-coral">
+                    <span class="swatch-dot" style="background:linear-gradient(135deg,#fb7185,#facc15)"></span>
+                    مرجاني شمسي
+                </button>
+                <button type="button" class="swatch-btn" data-theme="mint-emerald">
+                    <span class="swatch-dot" style="background:linear-gradient(135deg,#2dd4bf,#a3e635)"></span>
+                    نعناعي ليموني
+                </button>
+                <button type="button" class="swatch-btn" data-theme="royal-berry">
+                    <span class="swatch-dot" style="background:linear-gradient(135deg,#e879f9,#fb923c)"></span>
+                    توتي عنبر
+                </button>
+                <button type="button" class="swatch-btn" data-theme="bronze-copper">
+                    <span class="swatch-dot" style="background:linear-gradient(135deg,#d97706,#38bdf8)"></span>
+                    نحاسي سماوي
+                </button>
+            </div>
+        </div>
+
+        <div class="quote-box">
+            <div class="quote-content">
+                <span class="quote-ornament" id="quoteOrnament">✦</span>
+                <p class="quote-text" id="quoteText"></p>
+            </div>
+            <button type="button" class="quote-next-btn" id="nextQuoteBtn">مقولة أخرى</button>
+        </div>
+
+        <div class="summary-row">
+            <div class="summary-cell">
+                <div class="lbl">نسبة التضبيط الكلية</div>
+                <div class="num c-green" id="sumPct">0%</div>
+            </div>
+            <div class="summary-cell">
+                <div class="lbl">المواضيع المضبوطة</div>
+                <div class="num c-theme" id="sumDone">0 / 0</div>
+            </div>
+            <div class="summary-cell">
+                <div class="lbl">تحتاج مراجعة (برتقالي)</div>
+                <div class="num c-amber" id="sumReview">0 موضوع</div>
+            </div>
+        </div>
+    </section>
+
+    <nav class="subject-nav" id="subjectNav"></nav>
+
+    <main class="workspace">
+        <div class="ws-header">
+            <div>
+                <div class="ws-title-row">
+                    <h2 id="wsTitle">الفيزياء</h2>
+                </div>
+                <div class="ws-sub" id="wsSub"></div>
+            </div>
+            <div class="ws-meter-box">
+                <div class="ws-meter-labels">
+                    <span class="c-theme" id="wsDoneText">نسبة الإنجاز: 0%</span>
+                    <span class="c-amber" id="wsAmberText">مراجعة: 0%</span>
+                </div>
+                <div class="ws-decorated-track">
+                    <div class="ws-fill-bar" id="wsBarDone" style="width:0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <div class="chips">
+                <button type="button" class="chip active-all" data-filter="all">الكل</button>
+                <button type="button" class="chip" data-filter="review">يحتاج مراجعة 🟠</button>
+                <button type="button" class="chip" data-filter="done">مضبوط 🟢</button>
+                <button type="button" class="chip" data-filter="todo">غير مقروء ⚪</button>
+            </div>
+            <input type="search" class="search-box" id="searchBox" placeholder="ابحث عن موضوع...">
+        </div>
+
+        <div class="guide-strip">
+            <span><i class="dot" style="background:#64748b"></i>غير مقروء</span>
+            <span><i class="dot" style="background:var(--amber)"></i>ضغطة 1: يحتاج مراجعة</span>
+            <span><i class="dot" style="background:var(--emerald)"></i>ضغطة 2: مضبوط بالكامل</span>
+            <span><i class="dot" style="background:var(--theme-primary)"></i>ضغطة 3: إعادة لغير مقروء</span>
+        </div>
+
+        <div id="chaptersArea"></div>
+    </main>
+</div>
+
+<div class="banner" id="banner"></div>
+
+<script>
+(function () {
+    const STORAGE_KEY = 'sadis_topics_v6_2026';
+    const THREE_MINUTES_MS = 3 * 60 * 1000;
+
+    const MOTIVATIONAL_QUOTES = [
+        'موضوع واحد اليوم يختصر عليك ساعات قلق غداً.',
+        'الثبات على القليل المستمر يهزم الانقطاع الطويل.',
+        'كل صفحة تفهمها الآن تبني طمأنينتك يوم الامتحان.',
+        'البرتقالي مو فشل؛ هو علامة ذكية تقول لك وين تركز.',
+        'السادس العلمي يُقاس بالنفس الطويل لا بالاندفاع السريع.',
+        'حتى الخطوة الصغيرة إذا كانت بالاتجاه الصحيح تقرّبك للهدف.',
+        'تعب ساعة مراجعة قد يفتح لك باباً كان يبدو مغلقاً.',
+        'لا تقارن بدايتك بمنتصف طريق غيرك؛ امشِ على وتيرتك.',
+        'المعلومة اللي تعبت بفهمها تبقى أرسخ في ذاكرتك.',
+        'كل موضوع يتحول للأخضر هو خطوة أهدأ نحو حلمك.',
+        'الهدوء وقت المذاكرة نصف الفهم.',
+        'اللي يراجع مواضيعه أولاً بأول يرتاح وقت المراجعات.',
+        'لا تنتظر المزاج المثالي؛ ابدأ بخمس دقائق وسيجرّك الاستمرار.',
+        'الأسئلة الوزارية الصعبة تصير مألوفة بكثرة المحاولة.',
+        'إرادتك اليوم هي صورة مستقبلك الذي تختاره.',
+        'تضبيط فكرة واحدة اليوم أفضل من تصفح فصل كامل بلا تركيز.',
+        'الالتزام البسيط كل يوم يصنع فرقاً كبيراً بنهاية السنة.',
+        'أنت أقوى من لحظات الفتور التي تمر بين فترة وأخرى.',
+        'كل فكرة معقدة تبسّطها بالورقة والقلم تفقد رهبتها.',
+        'حلمك يستحق أن تقاوم لأجله رغبة التأجيل.',
+        'النسبة المئوية تتحرك خطوة خطوة، وكل خطوة محسوبة.',
+        'المراجعة الذكية توفر عليك وقتاً ثميناً في الأيام الأخيرة.',
+        'لا تهمل موضوعاً صغيراً؛ أحياناً يأتي منه سؤال حاسم.',
+        'التركيز العالي لوقت قصير خير من تشتت طويل.',
+        'كل يوم يمر وأنت قارئ ولو يسيراً هو يوم رابح.',
+        'الفرق بين الطالب المتعب والطالب المنجز هو الاستمرار رغم التعب.',
+        'ثق بقدرتك على استيعاب ما يبدو صعباً في البداية.',
+        'تنظيم وقتك اليوم يشتري لك راحة البال لاحقاً.',
+        'مراجعة ما نسيته هي أسرع طريق لتثبيته.',
+        'لا تستصغر أي إنجاز؛ تراكم القطرات يملأ الكأس.',
+        'النجاح في السادس ثمرة قرارات يومية صغيرة.',
+        'إذا تعبت فخذ استراحة واعية ثم ارجع بقوة أهدأ.',
+        'فهم السبب والنتيجة يغنيك عن الحفظ الأعمى.',
+        'كل موضوع تضبطه يقلل من توتر ليلة الامتحان.',
+        'الطريق الطويل يُقطع بخطوات متتابعة لا بقفزة واحدة.',
+        'اجعل هدفك الفهم والإتقان لا مجرد إنهاء الصفحات.',
+        'حتى لو تأخرت يوماً، العودة السريعة تحفظ توازنك.',
+        'الوضوح يبدأ عندما تحدد ما تعرفه وما تحتاج مراجعة.',
+        'أنت تصنع نسختك الأكثر انضباطاً في هذه المرحلة.',
+        'المثابرة الصامتة تصنع أعظم النتائج.',
+        'كل مسألة تحلها بيدك تقوّي ثقتك بنفسك.',
+        'لا تترك التراكم يكبر؛ عالج المواضيع أولاً بأول.',
+        'الراحة الحقيقية تأتي بعد إنجاز صادق.',
+        'مهما بدا الفصل طويلاً، هو مجرد مواضيع متسلسلة.',
+        'التركيز على موضوع واحد الآن يمنحك أفضل نتيجة.',
+        'التقدم البطيء أفضل من الوقوف في المكان نفسه.',
+        'كل سؤال تخطئ فيه وتصححه هو درس محفوظ.',
+        'اجعل عينك على النتيجة وقدمك على الخطوة الحالية.',
+        'الانضباط الذاتي هو أعظم مهارة تتعلمها في السادس.',
+        'قدرتك على التحمل اليوم ستفاجئك غداً.',
+        'لا تستعجل؛ الإتقان يحتاج وقتاً وهدوءاً.',
+        'كل موضوع تراجعه وهو بالبرتقالي يقترب من الأخضر.',
+        'الجهد المنظم يختصر المسافات الصعبة.',
+        'أنت تكتب قصة تعبك بنفسك، فاجعلها مشرّفة.',
+        'فهم الأساسيات يجعل الفروع اللاحقة أسهل بكثير.',
+        'لا تجعل الخوف من الكمية يوقفك عن البدء.',
+        'الخوف من المجهول دراسياً يُعالج بالمواجهة والتحضير.',
+        'الاستمرارية تحوّل المجهود العادي إلى تفوق.',
+        'راجع مواضيعك الضعيفة قبل أن تصبح بعيدة.',
+        'نفسك الطويل هو سر الوصول مرتاحاً.',
+        'حين يقل التشتت يرتفع الفهم تلقائياً.',
+        'لا تؤجل مراجعة اليوم إلى الغد المزدحم.',
+        'كل تقدم صغير يستحق أن تفخر به.',
+        'الحل العملي بيدك يثبّت القاعدة أكثر من القراءة الصامتة.',
+        'أنت تبني مستقبلك لبنة فوق لبنة.',
+        'حتى الأصعب يصبح مألوفاً مع التكرار الواعي.',
+        'حافظ على هدوئك؛ الذهن الصافي أسرع التقاطاً.',
+        'كل موضوع مكتمل يخفف عن كاهلك عبئاً.',
+        'الالتزام بالمواعيد الدراسية يصنع إيقاعاً مريحاً.',
+        'لا تتوقف عند الصعوبة الأولى؛ اسأل، جرّب، وواصل.',
+        'المراجعة المستمرة تحمي تعبك من النسيان.',
+        'قوة البدايات في الصبر، وقوة النهايات في الثبات.',
+        'كل نسبة تزيد في عدادك تعكس جهداً حقيقياً.',
+        'اجعل دفتر الملاحظات صديقك في المواضيع الدقيقة.',
+        'الثقة بالنفس تنمو كلما أنجزت ما وعدت به نفسك.',
+        'لا تشتت نفسك بكل شيء دفعة واحدة؛ خذها بترتيب.',
+        'الاجتهاد الهادئ يترك أثراً لا يُمحى.',
+        'تخصيص وقت لمراجعة النقاط العالقة ذكاء دراسي.',
+        'كل يوم فرصة جديدة لتقترب أكثر من هدفك.',
+        'التركيز على الجودة أهم من الركض وراء السرعة.',
+        'حين تراجع ما يحتاج مراجعة، تمنع المفاجآت.',
+        'صبرك اليوم هو راحة ضميرك غداً.',
+        'الخطوات الصغيرة المتتالية تصنع قفزة كبيرة.',
+        'لا تقلل من قيمة يوم أنجزت فيه ولو موضوعين.',
+        'فهم الفكرة الجوهرية يفتح لك حل عشرات الأسئلة.',
+        'الانتظام اليومي يرفع مستواك دون إرهاق مفاجئ.',
+        'أنت قادر على تجاوز أي مادة تبدو ثقيلة.',
+        'المراجعة المتكررة تحوّل المعلومة إلى ملكية دائمة.',
+        'ابدأ بالمتاح أمامك ولا تنتظر الظروف الكاملة.',
+        'كل موضوع يكتمل يقرّبك خطوة من هدفك الكبير.',
+        'الهدوء والتركيز يصنعان فهماً أعمق.',
+        'لا تترك أي موضوع غامض يمر دون وقفة مراجعة.',
+        'العمل الجاد بهدوء يثمر في الوقت المناسب.',
+        'كل جهد تبذله الآن له أثر حقيقي في مجموعك.',
+        'اجعل المراجعة عادة أسبوعية لا عبئاً مؤجلاً.',
+        'الثبات على الطريق أهم من سرعة البداية.',
+        'كل موضوع مضبوط هو رصيد إضافي في ميزانك.',
+        'تذكّر دائماً أنك بدأت من أجل غاية تستحق.',
+        'الاستمرارية رغم قلة الحماس هو سر الناجحين.',
+        'خطوة واحدة الآن أفضل من ألف خطوة مؤجلة.'
+    ];
+
+    // رسومات توضيحية واضحة تعبّر عن كل مادة مباشرة
+    const SUBJECT_ART = {
+        physics: `
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="8" fill="#38bdf8"/>
+                <ellipse cx="40" cy="40" rx="30" ry="12" transform="rotate(-32 40 40)" stroke="#c084fc" stroke-width="2.6"/>
+                <ellipse cx="40" cy="40" rx="30" ry="12" transform="rotate(32 40 40)" stroke="#22d3ee" stroke-width="2.6"/>
+                <ellipse cx="40" cy="40" rx="30" ry="12" transform="rotate(90 40 40)" stroke="#818cf8" stroke-width="2.4"/>
+                <circle cx="63" cy="24" r="4" fill="#facc15"/>
+            </svg>`,
+        math: `
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 60L40 16L62 60H18Z" stroke="#38bdf8" stroke-width="2.8" fill="rgba(56,189,248,0.14)"/>
+                <circle cx="40" cy="44" r="11" stroke="#facc15" stroke-width="2.4" stroke-dasharray="4 3"/>
+                <path d="M24 22L56 54" stroke="#c084fc" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="40" cy="16" r="4" fill="#22d3ee"/>
+            </svg>`,
+        chemistry: `
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 16H48M35 16V31L19 58C17.5 60.6 19.4 64 22.4 64H57.6C60.6 64 62.5 60.6 61 58L45 31V16" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25 48H55L58.5 55C59.4 56.6 58.2 58.6 56.4 58.6H23.6C21.8 58.6 20.6 56.6 21.5 55L25 48Z" fill="rgba(52,211,153,0.32)"/>
+                <circle cx="36" cy="53" r="3" fill="#22d3ee"/>
+                <circle cx="46" cy="51" r="2.5" fill="#facc15"/>
+            </svg>`,
+        biology: `
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M26 14C26 28 54 28 54 40C54 52 26 52 26 66" stroke="#4ade80" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M54 14C54 28 26 28 26 40C26 52 54 52 54 66" stroke="#22d3ee" stroke-width="2.8" stroke-linecap="round"/>
+                <line x1="30" y1="22" x2="50" y2="22" stroke="#a3e635" stroke-width="2.2"/>
+                <line x1="28" y1="40" x2="52" y2="40" stroke="#facc15" stroke-width="2.2"/>
+                <line x1="30" y1="58" x2="50" y2="58" stroke="#a3e635" stroke-width="2.2"/>
+            </svg>`,
+        arabic: `
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M56 14L66 24L36 54L22 58L26 44L56 14Z" fill="rgba(251,191,36,0.25)" stroke="#fbbf24" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M18 64H62" stroke="#c084fc" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="22" cy="58" r="2.5" fill="#38bdf8"/>
+            </svg>`,
+        english: `
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="22" stroke="#60a5fa" stroke-width="2.8" fill="rgba(96,165,250,0.14)"/>
+                <ellipse cx="40" cy="40" rx="11" ry="22" stroke="#22d3ee" stroke-width="2.2"/>
+                <line x1="18" y1="40" x2="62" y2="40" stroke="#38bdf8" stroke-width="2.2"/>
+                <path d="M22 28H58M22 52H58" stroke="#c084fc" stroke-width="1.8" stroke-dasharray="3 3"/>
+            </svg>`,
+        islamic: `
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M47 16C34.85 16 25 25.85 25 38C25 50.15 34.85 60 47 60C51.4 60 55.5 58.7 58.9 56.5C50.2 55.4 43.5 48 43.5 39C43.5 30 50.2 22.6 58.9 21.5C55.5 19.3 51.4 16 47 16Z" fill="rgba(250,204,21,0.28)" stroke="#facc15" stroke-width="2.6" stroke-linejoin="round"/>
+                <polygon points="59,24 60.8,28.2 65.3,28.6 61.9,31.6 62.9,36 59,33.7 55.1,36 56.1,31.6 52.7,28.6 57.2,28.2" fill="#34d399"/>
+            </svg>`
+    };
+
+    const SUBJECT_META = {
+        physics:   { name: 'الفيزياء',       art: SUBJECT_ART.physics },
+        math:      { name: 'الرياضيات',      art: SUBJECT_ART.math },
+        chemistry: { name: 'الكيمياء',       art: SUBJECT_ART.chemistry },
+        biology:   { name: 'الأحياء',        art: SUBJECT_ART.biology },
+        arabic:    { name: 'اللغة العربية', art: SUBJECT_ART.arabic },
+        english:   { name: 'الإنجليزية',    art: SUBJECT_ART.english },
+        islamic:   { name: 'الإسلامية',      art: SUBJECT_ART.islamic }
+    };
+
+    const SUBJECT_TOPICS_LIST = [
+        { id: 'physics', chapters: [
+            { title: 'الفصل الأول (المتسعات)', topics: ['المتسعة ذات الصفيحتين المتوازيتين وسعتها','العازل الكهربائي','ربط المتسعات على التوازي','ربط المتسعات على التوالي','الربط المختلط','الطاقة المختزنة في المجال الكهربائي للمتسعة','دائرة تيار مستمر تتألف من مقاومة ومتسعة (RC)','التطبيقات العملية للمتسعة'] },
+            { title: 'الفصل الثاني (الحث الكهرومغناطيسي)', topics: ['تأثير المجالين الكهربائي والمغناطيسي في الجسيمات المشحونة','القوة الدافعة الكهربائية الحركية','الفيض المغناطيسي وقانون فاراداي','قانون لنز','الحث الذاتي','الحث المتبادل','المجالات الكهربائية المحتثة','التطبيقات العملية لظاهرة الحث الكهرومغناطيسي'] },
+            { title: 'الفصل الثالث (التيار المتناوب)', topics: ['دائرة تيار متناوب الحمل فيها مقاومة صرف','دائرة تيار متناوب الحمل فيها محث صرف','دائرة تيار متناوب الحمل فيها متسعة ذات سعة صرف','ربط التوالي (RLC)','عامل القدرة','الاهتزاز الكهرومغناطيسي','الرنين في دوائر التيار المتناوب','ربط التوازي (RLC)'] },
+            { title: 'الفصل الرابع (الموجات الكهرومغناطيسية)', topics: ['ماكسويل والنظرية الكهرومغناطيسية','توليد الموجات الكهرومغناطيسية','مبادئ الإرسال والتسلم','الكشف عن الموجات الكهرومغناطيسية','التضمين (السعوي، الترددي، الطوري)','انتشار الموجات الكهرومغناطيسية','التطبيقات العملية للموجات الكهرومغناطيسية'] },
+            { title: 'الفصل الخامس (البصريات الفيزيائية)', topics: ['تداخل الموجات الضوئية','تجربة شقي يونك','التداخل في الأغشية الرقيقة','حيود موجات الضوء','محزز الحيود','استقطاب الضوء','الاستطارة في الضوء'] },
+            { title: 'الفصل السادس (الفيزياء الحديثة)', topics: ['إشعاع الجسم الأسود وفرضية بلانك','الظاهرة الكهروضوئية','الطبيعة المزدوجة للضوء','الموجات المادية (دي برولي)','ميكانيك الكم ودالة الموجة','مبدأ اللادقة لهايزنبرك','النظرية النسبية الخاصة','تكافؤ الكتلة والطاقة'] },
+            { title: 'الفصل السابع (إلكترونيات الحالة الصلبة)', topics: ['المدارات الإلكترونية وحزم الطاقة','الموصلات والعوازل وأشباه الموصلات','أشباه الموصلات النقية','أشباه الموصلات المطعمة','الثنائي البلوري (PN)','بعض أنواع الثنائيات وتطبيقاتها','الترانزستور'] },
+            { title: 'الفصل الثامن (الأطياف الذرية والليزر)', topics: ['مستويات الطاقة وأنموذج بور','طيف ذرة الهيدروجين','الأطياف وأنواعها','الأشعة السينية','تأثير كومبتن','الليزر وخصائصه','آلية عمل الليزر والتوزيع المعكوس','مكونات جهاز الليزر وتطبيقاته'] },
+            { title: 'الفصل التاسع (الفيزياء النووية)', topics: ['تركيب النواة وخصائصها','طاقة الربط النووية','انحلال ألفا','انحلال بيتا','انحلال كاما','التفاعلات النووية','الانشطار النووي','الاندماج النووي'] }
+        ]},
+        { id: 'math', chapters: [
+            { title: 'الفصل الأول (الأعداد المركبة)', topics: ['العمليات على الأعداد المركبة','مرافق العدد المركب','الجذور التربيعية للعدد المركب','حل المعادلة التربيعية في C','تكوين المعادلة التربيعية','التمثيل الهندسي للأعداد المركبة (أرجاند)','الصيغة القطبية للعدد المركب','مبرهنة ديموافر','نتيجة مبرهنة ديموافر'] },
+            { title: 'الفصل الثاني (القطوع المخروطية)', topics: ['القطع المكافئ','القطع الناقص','القطع الزائد','ربط القطوع المشترك','انسحاب المحاور للقطوع المخروطية'] },
+            { title: 'الفصل الثالث (التفاضل)', topics: ['قواعد الاشتقاق والمشتقات ذات الرتب العليا','المعدلات الزمنية المرتبطة','مبرهنة رول','مبرهنة القيمة المتوسطة','التقريب باستخدام نتيجة مبرهنة القيمة المتوسطة','النهايات العظمى والصغرى ونقاط الانقلاب','إيجاد قيم الثوابت','رسم الدوال','تطبيقات على النهايات العظمى والصغرى'] },
+            { title: 'الفصل الرابع (التكامل)', topics: ['التكامل غير المحدد للدوال الجبرية','التكامل غير المحدد للدوال المثلثية','اللوغاريتم الطبيعي','الدالة الأسية','التكامل المحدد وخواصه','المساحة المحددة بمنحني دالة ومحور السينات','المساحة المحددة بمنحنيين','المسافة والإزاحة والتعجيل','الحجوم الدورانية'] },
+            { title: 'الفصل الخامس (المعادلات التفاضلية)', topics: ['حل المعادلة التفاضلية وإثبات الحل','المعادلات التفاضلية التي تنفصل متغيراتها','المعادلات التفاضلية المتجانسة'] },
+            { title: 'الفصل السادس (الهندسة الفضائية)', topics: ['مبرهنة (7) ونتيجتها','مبرهنة (8)','مبرهنة (9) ونتيجتها','الإسقاط العمودي على مستوٍ'] }
+        ]},
+        { id: 'chemistry', chapters: [
+            { title: 'الفصل الأول (الثرموداينمك)', topics: ['الحرارة','المسعر الحراري','المعادلة الكيميائية الحرارية','إنثالبي التفاعل القياسية','قانون هيس','طريقة استخدام قيم إنثالبي التكوين القياسية (المجموع)','الإنتروبي','طاقة كبس الحرة','علاقة كبس والتنبؤ بتلقائية التفاعلات'] },
+            { title: 'الفصل الثاني (الاتزان الكيميائي)', topics: ['حالة الاتزان وقانون فعل الكتلة','حساب ثابت الاتزان (Kc)','حساب ثابت الاتزان (Kp)','الفرضيات وتحديد اتجاه التفاعل','العلاقة بين Kc و Kp','العلاقة بين الطاقة الحرة وثابت الاتزان','قاعدة لو شاتليه'] },
+            { title: 'الفصل الثالث (الاتزان الأيوني)', topics: ['الإلكتروليتات القوية','الإلكتروليتات الضعيفة (الحوامض والقواعد)','التاين الذاتي للماء','الأس الهيدروجيني (pH)','التمذوب والأملاح','تأثير الأيون المشترك','المحلول المنظم (بفر)','الذوبانية وثابت حاصل الإذابة (Ksp)'] },
+            { title: 'الفصل الرابع (الكيمياء الكهربائية)', topics: ['تفاعلات التأكسد والاختزال','الخلايا الكلفانية وجهد الخلية القياسي','العلاقة بين جهد الخلية والطاقة الحرة وثابت الاتزان','معادلة نيرنست','الخلايا الإلكتروليتية','قوانين فاراداي','البطاريات','خلايا الوقود'] },
+            { title: 'الفصل الخامس (الكيمياء التناسقية)', topics: ['الملح المزدوج والمركب التناسقي','قاعدة العدد الذري الفعال (EAN)','تسمية المركبات التناسقية','نظرية آصرة التكافؤ (VBT)'] },
+            { title: 'الفصل السادس (الكيمياء التحليلية)', topics: ['التحليل الوصفي (فصل الأيونات)','التحليل الوزني (التطاير)','التحليل الوزني (الترسيب)','التحليل الحجمي','حسابات التسحيح'] },
+            { title: 'الفصل السابع (الكيمياء العضوية)', topics: ['هاليدات الألكيل','الكحولات','الإيثرات','الألديهايدات والكيتونات','الحوامض الكربوكسيلية','الأسترات','الأمينات'] },
+            { title: 'الفصل الثامن (الكيمياء الحياتية)', topics: ['الكربوهيدرات','البروتينات','الإنزيمات','الدهون (الليبيدات)'] }
+        ]},
+        { id: 'biology', chapters: [
+            { title: 'الفصل الأول (الخلية)', topics: ['الخلية بدائية النواة','الخلية حقيقية النواة (الجدار والغشاء البلازمي)','السايتوبلازم والعضيات الحية','المحتويات غير الحية','النواة','الأنشطة الخلوية (عبور المواد عبر الأغشية)','الأيض الخلوي (التنفس والبناء الضوئي)','الانقسام الخيطي','الانقسام الاختزالي'] },
+            { title: 'الفصل الثاني (الأنسجة)', topics: ['الأنسجة النباتية','النسيج الظهاري','النسيج الضام الأصيل','النسيج الضام المتخصص (الغضروف، العظم، الدم، اللمف)','النسيج العضلي','النسيج العصبي'] },
+            { title: 'الفصل الثالث (التكاثر)', topics: ['مفهوم التكاثر وتكوين النطف والبيوض','التكاثر في الفيروسات','التكاثر في البدائيات (البكتيريا)','التكاثر في الطليعيات (الكلاميدوموناس، البراميسيوم، اليوغلينا)','التكاثر في الفطريات','التكاثر في الحزازيات والسرخسيات','التكاثر في النباتات الزهرية','التكاثر في الحشرات','التكاثر في الضفدع','التكاثر في الإنسان'] },
+            { title: 'الفصل الرابع (التكوين الجنيني)', topics: ['مفاهيم التكوين الجنيني','مستويات التعضي والتفلج','التكوين الجنيني في الرميح','التشوهات الخلقية في الإنسان','التوائم وتقنيات الإخصاب الصناعي'] },
+            { title: 'الفصل الخامس (الوراثة)', topics: ['الوراثة المندلية (التضريب الأحادي والثنائي)','التضريب الرجعي والاختباري','الوراثة ما بعد مندل (السيادة غير التامة والمواكبة)','الأليلات المميتة','تداخل الفعل الجيني','الأليلات المتعددة (فصائل الدم)','الوراثة الكمية والصفات المرتبطة بالجنس','الوراثة البشرية','الطفرات','الأساس الجزيئي للوراثة (DNA)','تخليق البروتين (RNA)'] }
+        ]},
+        { id: 'arabic', chapters: [
+            { title: 'قواعد اللغة العربية', topics: ['أسلوب الاستفهام','أسلوب النفي','أسلوب التقديم والتأخير','أسلوب التوكيد','أسلوب المدح والذم','أسلوب التعجب','أسلوب النداء'] },
+            { title: 'الأدب والنصوص', topics: ['الإحياء والمدرسة الكلاسيكية (الحبوبي، الجواهري)','مدرسة المهجر (ميخائيل نعيمة)','مدرسة الديوان وأبولو (علي محمود طه)','مدرسة الشعر الحر (السياب، نازك الملائكة، أدونيس، محمود درويش)','القصة القصيرة (فؤاد التكرلي)','الرواية','المسرحية (محمد علي الخفاجي)','المقالة (علي جواد الطاهر)'] }
+        ]},
+        { id: 'english', chapters: [
+            { title: 'القواعد (Grammar)', topics: ['قواعد الوحدة الأولى','قواعد الوحدة الثانية','قواعد الوحدة الثالثة','قواعد الوحدة الرابعة','قواعد الوحدة الخامسة','قواعد الوحدة السادسة','قواعد الوحدة السابعة','قواعد الوحدة الثامنة'] },
+            { title: 'قطع الكتاب والاستيعاب', topics: ['قطع الوحدة الأولى','قطع الوحدة الثانية','قطع الوحدة الثالثة','قطع الوحدة الرابعة','قطع الوحدة الخامسة','قطع الوحدة السادسة','قطع الوحدة السابعة','قطع الوحدة الثامنة'] },
+            { title: 'الأدب والإنشاءات', topics: ['قصة الأرجوحة (The Swing)','قصة الكناري (The Canary)','إنشاء الوحدة الأولى','إنشاء الوحدة الثانية','إنشاء الوحدة الثالثة','إنشاء الوحدة الرابعة','إنشاء الوحدة الخامسة','إنشاء الوحدة السادسة','إنشاء الوحدة السابعة','إنشاء الوحدة الثامنة'] }
+        ]},
+        { id: 'islamic', chapters: [
+            { title: 'أحكام التلاوة', topics: ['أحكام النون الساكنة والتنوين','أحكام المدود'] },
+            { title: 'الوحدة الأولى', topics: ['سورة البقرة (الآيات 1–5)','حديث التعاون بين المسلمين','قصص القرآن (أصحاب الكهف)','أبحاث التهذيب والأسرة'] },
+            { title: 'الوحدة الثانية', topics: ['سورة آل عمران (الآيات 90–96)','حديث الناجون يوم القيامة','قصص القرآن (نبي الله موسى والعبد الصالح)','أبحاث العقيدة والتهذيب'] },
+            { title: 'الوحدة الثالثة', topics: ['سورة النساء (الآيات 34–38)','حديث محاسبة النفس','قصص القرآن (نبي الله شعيب)','أبحاث الحقوق والواجبات'] },
+            { title: 'الوحدة الرابعة', topics: ['سورة الإسراء (الآيات 23–29)','حديث إتقان العمل','قصص القرآن (السيدة مريم ونبي الله عيسى)','أبحاث التهذيب والأخلاق'] },
+            { title: 'الوحدة الخامسة', topics: ['سورة الأنبياء (الآيات 30–35)','حديث الجهاد وكرامة الشهيد','أبحاث السيرة والتهذيب'] }
+        ]}
+    ];
+
+    function createFreshModel() {
+        return {
+            theme: 'cyber-violet',
+            selectedId: 'physics',
+            filter: 'all',
+            subjects: SUBJECT_TOPICS_LIST.map(function (s) {
+                return {
+                    id: s.id,
+                    chapters: s.chapters.map(function (c) {
+                        return {
+                            title: c.title,
+                            topics: c.topics.map(function (t) {
+                                return { title: t, state: 0 };
+                            })
+                        };
+                    })
+                };
+            })
+        };
+    }
+
+    function readModel() {
+        try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return createFreshModel();
+            var parsed = JSON.parse(raw);
+            if (!parsed || !Array.isArray(parsed.subjects) || parsed.subjects.length === 0) {
+                return createFreshModel();
+            }
+            if (!parsed.theme) parsed.theme = 'cyber-violet';
+            if (!parsed.filter) parsed.filter = 'all';
+            return parsed;
+        } catch (err) {
+            return createFreshModel();
+        }
+    }
+
+    var model = readModel();
+    var bannerTimer = null;
+    var lastQuoteIndex = -1;
+
+    function writeModel() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(model));
+    }
+
+    function flash(msg) {
+        var b = document.getElementById('banner');
+        b.textContent = msg;
+        b.classList.add('visible');
+        clearTimeout(bannerTimer);
+        bannerTimer = setTimeout(function () {
+            b.classList.remove('visible');
+        }, 1900);
+    }
+
+    function applyRandomQuote() {
+        var idx = Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length);
+        if (MOTIVATIONAL_QUOTES.length > 1 && idx === lastQuoteIndex) {
+            idx = (idx + 1) % MOTIVATIONAL_QUOTES.length;
+        }
+        lastQuoteIndex = idx;
+        var glyphs = ['✦', '❖', '◈', '✧', '✺'];
+        document.getElementById('quoteOrnament').textContent = glyphs[idx % glyphs.length];
+        document.getElementById('quoteText').textContent = MOTIVATIONAL_QUOTES[idx];
+    }
+
+    function applyTheme(themeKey) {
+        model.theme = themeKey;
+        document.body.setAttribute('data-theme', themeKey);
+        document.querySelectorAll('.swatch-btn').forEach(function (btn) {
+            btn.classList.toggle('active', btn.dataset.theme === themeKey);
+        });
+        writeModel();
+    }
+
+    function tallySubject(subModel) {
+        var total = 0, done = 0, review = 0;
+        subModel.chapters.forEach(function (ch) {
+            ch.topics.forEach(function (tp) {
+                total += 1;
+                if (tp.state === 2) done += 1;
+                else if (tp.state === 1) review += 1;
+            });
+        });
+        return {
+            total: total,
+            done: done,
+            review: review,
+            donePct: total > 0 ? Math.round((done / total) * 100) : 0,
+            reviewPct: total > 0 ? Math.round((review / total) * 100) : 0
+        };
+    }
+
+    function renderNavAndSummary() {
+        var allTotal = 0, allDone = 0, allReview = 0;
+        var nav = document.getElementById('subjectNav');
+        nav.innerHTML = '';
+
+        model.subjects.forEach(function (subM) {
+            var st = tallySubject(subM);
+            allTotal += st.total;
+            allDone += st.done;
+            allReview += st.review;
+
+            var meta = SUBJECT_META[subM.id] || { name: subM.id, art: '' };
+
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'subject-pill' + (subM.id === model.selectedId ? ' is-selected' : '');
+            btn.addEventListener('click', function () {
+                model.selectedId = subM.id;
+                writeModel();
+                renderAll();
+            });
+
+            btn.innerHTML =
+                '<div class="pill-bg-art" aria-hidden="true">' + meta.art + '</div>' +
+                '<div class="pill-head">' +
+                    '<span class="pill-title">' + meta.name + '</span>' +
+                    '<span class="pill-pct">' + st.donePct + '%</span>' +
+                '</div>' +
+                '<div class="decorated-meter"><div class="decorated-fill-wrap" style="width:' + st.donePct + '%"></div></div>';
+            nav.appendChild(btn);
+        });
+
+        var totalPct = allTotal > 0 ? ((allDone / allTotal) * 100).toFixed(1).replace(/\.0$/, '') : 0;
+        document.getElementById('sumPct').textContent = totalPct + '%';
+        document.getElementById('sumDone').textContent = allDone + ' / ' + allTotal;
+        document.getElementById('sumReview').textContent = allReview + ' موضوع';
+    }
+
+    function renderFilterChips() {
+        var chips = document.querySelectorAll('.chip');
+        chips.forEach(function (ch) {
+            ch.classList.remove('active-all', 'active-review', 'active-done');
+            if (ch.dataset.filter === model.filter) {
+                if (model.filter === 'review') ch.classList.add('active-review');
+                else if (model.filter === 'done') ch.classList.add('active-done');
+                else ch.classList.add('active-all');
+            }
+        });
+    }
+
+    function cycleTopic(chIdx, tpIdx) {
+        var subM = model.subjects.find(function (s) { return s.id === model.selectedId; });
+        var tp = subM.chapters[chIdx].topics[tpIdx];
+        tp.state = (tp.state + 1) % 3;
+        writeModel();
+        if (tp.state === 1) flash('يحتاج مراجعة 🟠');
+        else if (tp.state === 2) flash('تم التضبيط 🟢');
+        else flash('أُعيد إلى غير مقروء');
+        renderAll();
+    }
+
+    function appendTopic(chIdx) {
+        var subM = model.subjects.find(function (s) { return s.id === model.selectedId; });
+        var ch = subM.chapters[chIdx];
+        var val = prompt('أدخل اسم الموضوع الجديد في "' + ch.title + '":');
+        if (val && val.trim()) {
+            ch.topics.push({ title: val.trim(), state: 0 });
+            writeModel();
+            flash('تمت إضافة الموضوع');
+            renderAll();
+        }
+    }
+
+    function renderWorkspace() {
+        var subM = model.subjects.find(function (s) { return s.id === model.selectedId; });
+        if (!subM) return;
+        var st = tallySubject(subM);
+        var meta = SUBJECT_META[subM.id] || { name: subM.id };
+
+        document.getElementById('wsTitle').textContent = meta.name;
+        document.getElementById('wsSub').innerHTML =
+            'المجموع: <strong>' + st.total + '</strong> | مضبوط: <span class="c-green">' + st.done +
+            '</span> | مراجعة: <span class="c-amber">' + st.review + '</span> | غير مقروء: <strong>' + (st.total - st.done - st.review) + '</strong>';
+        document.getElementById('wsDoneText').textContent = 'نسبة الإنجاز: ' + st.donePct + '%';
+        document.getElementById('wsAmberText').textContent = 'مراجعة: ' + st.reviewPct + '%';
+        document.getElementById('wsBarDone').style.width = st.donePct + '%';
+
+        var area = document.getElementById('chaptersArea');
+        area.innerHTML = '';
+        var kw = document.getElementById('searchBox').value.trim().toLowerCase();
+        var visibleCount = 0;
+
+        subM.chapters.forEach(function (ch, cIdx) {
+            var matches = [];
+            ch.topics.forEach(function (tp, tIdx) {
+                if (model.filter === 'review' && tp.state !== 1) return;
+                if (model.filter === 'done' && tp.state !== 2) return;
+                if (model.filter === 'todo' && tp.state !== 0) return;
+                if (kw && tp.title.toLowerCase().indexOf(kw) === -1) return;
+                matches.push({ tp: tp, idx: tIdx });
+            });
+
+            if (matches.length === 0 && (model.filter !== 'all' || kw)) return;
+
+            var doneInCh = ch.topics.filter(function (x) { return x.state === 2; }).length;
+            var box = document.createElement('div');
+            box.className = 'chapter-box';
+
+            var top = document.createElement('div');
+            top.className = 'chapter-top';
+
+            var titleSpan = document.createElement('div');
+            titleSpan.className = 'chapter-name';
+            titleSpan.textContent = ch.title;
+
+            var rightDiv = document.createElement('div');
+            rightDiv.className = 'chapter-right';
+
+            var badge = document.createElement('span');
+            badge.className = 'chapter-count';
+            badge.textContent = doneInCh + ' / ' + ch.topics.length + ' مضبوط';
+
+            var addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'add-btn';
+            addBtn.textContent = '+ إضافة موضوع';
+            addBtn.addEventListener('click', function () { appendTopic(cIdx); });
+
+            rightDiv.appendChild(badge);
+            rightDiv.appendChild(addBtn);
+            top.appendChild(titleSpan);
+            top.appendChild(rightDiv);
+            box.appendChild(top);
+
+            var list = document.createElement('div');
+            list.className = 'topics-list';
+            matches.forEach(function (m) {
+                visibleCount += 1;
+                var tile = document.createElement('div');
+                tile.className = 'topic-tile st-' + m.tp.state;
+                tile.addEventListener('click', function () { cycleTopic(cIdx, m.idx); });
+                var lblText = m.tp.state === 2 ? 'مضبوط ✓' : (m.tp.state === 1 ? 'مراجعة ↻' : 'غير مقروء');
+                tile.innerHTML =
+                    '<span class="topic-title">' + m.tp.title + '</span>' +
+                    '<span class="state-tag">' + lblText + '</span>';
+                list.appendChild(tile);
+            });
+            box.appendChild(list);
+            area.appendChild(box);
+        });
+
+        if (visibleCount === 0) {
+            area.innerHTML = '<div class="notice">لا توجد مواضيع مطابقة للفلتر أو البحث الحالي.</div>';
+        }
+    }
+
+    function renderAll() {
+        renderNavAndSummary();
+        renderFilterChips();
+        renderWorkspace();
+    }
+
+    document.querySelectorAll('.swatch-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            applyTheme(btn.dataset.theme);
+            flash('تم تغيير لون الواجهة');
+        });
+    });
+
+    document.getElementById('nextQuoteBtn').addEventListener('click', function () {
+        applyRandomQuote();
+    });
+
+    document.querySelectorAll('.chip').forEach(function (ch) {
+        ch.addEventListener('click', function () {
+            model.filter = ch.dataset.filter;
+            writeModel();
+            renderAll();
+        });
+    });
+
+    document.getElementById('searchBox').addEventListener('input', function () {
+        renderWorkspace();
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', function () {
+        var blob = new Blob([JSON.stringify(model, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'sadis_v6_backup.json';
+        link.click();
+        URL.revokeObjectURL(url);
+        flash('تم حفظ النسخة الاحتياطية');
+    });
+
+    document.getElementById('importBtn').addEventListener('click', function () {
+        document.getElementById('importInput').click();
+    });
+
+    document.getElementById('importInput').addEventListener('change', function (ev) {
+        var file = ev.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (e) {
+            try {
+                var obj = JSON.parse(e.target.result);
+                if (obj && Array.isArray(obj.subjects)) {
+                    model = obj;
+                    if (!model.theme) model.theme = 'cyber-violet';
+                    if (!model.filter) model.filter = 'all';
+                    applyTheme(model.theme);
+                    writeModel();
+                    renderAll();
+                    flash('تمت استعادة النسخة بنجاح');
+                } else {
+                    alert('الملف غير صالح.');
+                }
+            } catch (err) {
+                alert('تعذر قراءة الملف.');
+            }
+        };
+        reader.readAsText(file);
+        ev.target.value = '';
+    });
+
+    applyTheme(model.theme);
+    applyRandomQuote();
+    setInterval(applyRandomQuote, THREE_MINUTES_MS);
+    renderAll();
+})();
+</script>
+</body>
+</html>
